@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Malla Curricular Psicología UBA</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #fff5f8;
+      color: #333;
+      overflow-x: auto;
+    }
+
+    h1 {
+      text-align: center;
+      font-family: 'Brush Script MT', cursive;
+      font-size: 2.5em;
+      color: #d63384;
+    }
+
+    .container {
+      display: flex;
+      gap: 20px;
+      padding: 20px;
+      justify-content: flex-start;
+    }
+
+    .column {
+      flex: 0 0 320px;
+      background: #ffe6f0;
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .column h2 {
+      text-align: center;
+      font-family: cursive;
+      font-size: 1.5em;
+      color: #c2185b;
+      margin-bottom: 20px;
+    }
+
+    .subject {
+      background: #fff;
+      padding: 10px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+      transition: all 0.2s;
+      position: relative;
+    }
+
+    .subject:hover {
+      background: #ffe0ec;
+    }
+
+    .subject.locked {
+      background: #f3f3f3;
+      color: #999;
+      cursor: not-allowed;
+    }
+
+    .subject.locked::after {
+      content: attr(data-tooltip);
+      position: absolute;
+      bottom: 100%;
+      left: 0;
+      background: #000;
+      color: white;
+      padding: 4px 8px;
+      font-size: 0.75em;
+      white-space: nowrap;
+      border-radius: 4px;
+      opacity: 0;
+      transition: opacity 0.2s;
+      pointer-events: none;
+    }
+
+    .subject.locked:hover::after {
+      opacity: 1;
+    }
+
+    .subject.approved {
+      background: #d1ffd8;
+      text-decoration: line-through;
+    }
+
+    .elective {
+      font-style: italic;
+      color: #6f42c1;
+    }
+
+    .requisito {
+      background: #fff3cd;
+    }
+  </style>
+</head>
+<body>
+  <h1>Malla Curricular - Psicología UBA</h1>
+  <div class="container">
+    <div class="column" id="cbc">
+      <h2>Ciclo Básico Común</h2>
+      <div class="subject" data-id="pensamiento">Introducción al Pensamiento Científico</div>
+      <div class="subject" data-id="biologia">Biología</div>
+      <div class="subject" data-id="matematica">Matemática</div>
+      <div class="subject" data-id="sociedad">Introducción a la Sociedad y el Estado</div>
+      <div class="subject" data-id="semiologia">Semiología</div>
+      <div class="subject" data-id="psicologia">Psicología</div>
+    </div>
+
+    <div class="column" id="formacion-general">
+      <h2>Formación General</h2>
+      <div class="subject" data-id="freud" data-req="psicologia">Psicoanálisis: Freud</div>
+      <div class="subject" data-id="neurofisiologia" data-req="biologia">Neurofisiología</div>
+      <div class="subject" data-id="historia" data-req="psicologia">Historia de la Psicología</div>
+      <div class="subject" data-id="metodologia" data-req="pensamiento">Metodología de la Investigación</div>
+      <div class="subject" data-id="general" data-req="psicologia">Psicología General</div>
+      <div class="subject" data-id="aprendizaje" data-req="psicologia">Psicología del Aprendizaje</div>
+      <div class="subject" data-id="estadistica" data-req="matematica">Estadística</div>
+      <div class="subject" data-id="social" data-req="psicologia">Psicología Social</div>
+      <div class="subject" data-id="salud" data-req="general">Salud Pública y Mental</div>
+      <div class="subject" data-id="grupos" data-req="social">Teoría y Técnica de Grupos</div>
+      <div class="subject" data-id="ninez" data-req="aprendizaje">Psicología Evolutiva: Niñez</div>
+      <div class="subject" data-id="adolescencia" data-req="ninez">Psicología Evolutiva: Adolescencia</div>
+      <div class="subject" data-id="psicopatologia" data-req="neurofisiologia,freud">Psicopatología</div>
+      <div class="subject" data-id="mod1" data-req="psicopatologia">Técnicas de Diagnóstico Psicológico I</div>
+      <div class="subject" data-id="mod2" data-req="mod1">Técnicas de Diagnóstico Psicológico II</div>
+      <div class="subject elective" data-id="electiva1">Materia Electiva</div>
+      <div class="subject elective" data-id="electiva2">Materia Electiva</div>
+      <div class="subject requisito" data-id="idioma">Requisito Idioma</div>
+    </div>
+
+    <div class="column" id="formacion-profesional">
+      <h2>Formación Profesional</h2>
+      <div class="subject" data-id="etica" data-req="mod2">Ética y DDHH</div>
+      <div class="subject" data-id="educacional" data-req="mod2">Psicología Educacional</div>
+      <div class="subject" data-id="institucional" data-req="mod2">Psicología Institucional</div>
+      <div class="subject" data-id="trabajo" data-req="mod2">Psicología del Trabajo</div>
+      <div class="subject" data-id="adultos" data-req="mod2">Clínica de Adultos</div>
+      <div class="subject" data-id="juridica" data-req="mod2">Psicología Jurídica</div>
+      <div class="subject" data-id="psicoterapias" data-req="mod2">Psicoterapias</div>
+      <div class="subject" data-id="practica" data-req="mod2">Práctica Profesional / Investigación</div>
+      <div class="subject elective" data-id="electiva3">Materia Electiva / Práctica</div>
+      <div class="subject elective" data-id="electiva4">Materia Electiva</div>
+      <div class="subject elective" data-id="electiva5">Materia Electiva</div>
+      <div class="subject requisito" data-id="tesis">Requisito Tesis</div>
+    </div>
+  </div>
+
+  <script>
+    const subjects = document.querySelectorAll('.subject');
+
+    function getApproved() {
+      return JSON.parse(localStorage.getItem('aprobadas') || '[]');
+    }
+
+    function saveApproved(list) {
+      localStorage.setItem('aprobadas', JSON.stringify(list));
+    }
+
+    function updateSubjects() {
+      const approved = getApproved();
+      subjects.forEach(subj => {
+        const id = subj.dataset.id;
+        const req = subj.dataset.req;
+        subj.classList.remove('approved', 'locked');
+        subj.removeAttribute('data-tooltip');
+
+        if (approved.includes(id)) {
+          subj.classList.add('approved');
+        } else if (req) {
+          const missing = req.split(',').filter(r => !approved.includes(r));
+          if (missing.length > 0) {
+            subj.classList.add('locked');
+            subj.setAttribute('data-tooltip', 'Falta: ' + missing.join(', '));
+          }
+        }
+      });
+    }
+
+    subjects.forEach(subj => {
+      subj.addEventListener('click', () => {
+        if (subj.classList.contains('locked')) return;
+        const id = subj.dataset.id;
+        let approved = getApproved();
+        if (approved.includes(id)) {
+          approved = approved.filter(s => s !== id);
+        } else {
+          approved.push(id);
+        }
+        saveApproved(approved);
+        updateSubjects();
+      });
+    });
+
+    updateSubjects();
+  </script>
+</body>
+</html>
